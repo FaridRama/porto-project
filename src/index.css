@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/* ==================== CSS VARIABLES ==================== */
+:root {
+  --primary: #d30303;
+  --primary-glow: rgba(211, 3, 3, 0.5);
+  --bg-dark: #000000;
+  --bg-card: #0e0e0e;
+  --bg-card-hover: #1a1a1a;
+  --text-white: #ffffff;
+  --text-gray: #aaaaaa;
+  --text-muted: #666666;
+  --font-main: "Poppins", sans-serif;
+  --transition: 0.3s ease;
+}
+
+/* ==================== GLOBAL STYLES ==================== */
+/* Tailwind preflight already resets margin/padding/box-sizing */
+/* Only add what Tailwind doesn't cover */
+* {
+  font-family: var(--font-main);
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  background-color: var(--bg-dark);
+  color: var(--text-white);
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+/* ==================== CUSTOM ANIMATIONS ==================== */
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+/* ==================== SKILL BAR ==================== */
+.skill-progress {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), #ff4040);
+  border-radius: 9999px;
+  width: 0%;
+  transition: width 1.5s ease-in-out;
+  box-shadow: 0 0 8px var(--primary-glow);
+}
+
+/* ==================== TIMELINE LINE ==================== */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--primary), transparent);
+}
+
+/* ==================== PROJECT CARD TOP LINE ==================== */
+.project-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.project-card:hover::before {
+  opacity: 1;
+}
+
+/* ==================== AOS overrides ==================== */
+[data-aos] {
+  pointer-events: auto !important;
+}
