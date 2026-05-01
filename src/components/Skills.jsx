@@ -57,7 +57,7 @@ export default function Skills() {
             <div ref={skillsRef} className="max-w-[1100px] w-full mx-auto px-[5%] grid grid-cols-1 lg:grid-cols-2 gap-[40px] lg:gap-[50px]">
                 {/* Hard Skills */}
                 <div data-aos="fade-right" data-aos-duration="1500">
-                    <h3 className="text-[1.4rem] mb-[25px] text-white">
+                    <h3 className="text-[1.4rem] mb-[25px] text-[var(--text-white)]">
                         <i className="fa-solid fa-code text-[var(--primary)] mr-2" /> Hard Skills
                     </h3>
                     {hardSkills.map((skill) => (
@@ -75,14 +75,14 @@ export default function Skills() {
 
                 {/* Soft Skills */}
                 <div data-aos="fade-left" data-aos-duration="1500">
-                    <h3 className="text-[1.4rem] mb-[25px] text-white">
+                    <h3 className="text-[1.4rem] mb-[25px] text-[var(--text-white)]">
                         <i className="fa-solid fa-people-group text-[var(--primary)] mr-2" /> Soft Skills
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-[15px]">
                         {softSkills.map((skill) => (
                             <div
                                 key={skill.title}
-                                className="bg-white/[0.03] border border-[rgba(211,3,3,0.1)] rounded-xl p-5 text-center transition-all duration-300 hover:-translate-y-[5px] hover:border-[var(--primary)] hover:shadow-[0_5px_20px_rgba(211,3,3,0.15)]"
+                                className="bg-white/[0.03] border border-[rgba(37,99,235,0.1)] rounded-xl p-5 text-center transition-all duration-300 hover:-translate-y-[5px] hover:border-[var(--primary)] hover:shadow-[0_5px_20px_rgba(37,99,235,0.15)]"
                             >
                                 <i className={`${skill.icon} text-[1.8rem] text-[var(--primary)] mb-2.5 block`} />
                                 <h4 className="text-[0.95rem] mb-1.5 font-semibold">{skill.title}</h4>

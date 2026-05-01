@@ -24,39 +24,67 @@ export default function Education() {
     ];
 
     return (
-        <section id="education" className="w-full min-h-screen py-[100px] bg-gradient-to-b from-[var(--bg-card)] to-[var(--bg-dark)]">
+        <section id="education" className="education-section w-full min-h-screen py-[100px] bg-gradient-to-b from-[var(--bg-card)] to-[var(--bg-dark)]">
             {/* Section Title */}
             <div className="text-center mb-[60px]" data-aos="fade-up" data-aos-duration="1000">
                 <h2 className="text-[clamp(1.8rem,4vw,2.8rem)] font-bold tracking-wide">
                     Riwayat <span className="text-[var(--primary)] [text-shadow:0_0_15px_var(--primary-glow)]">Pendidikan</span>
                 </h2>
                 <div className="w-20 h-1 bg-gradient-to-r from-[var(--primary)] to-transparent mx-auto mt-3 rounded-sm" />
+                <p className="mt-4 text-[var(--text-gray)] text-[0.95rem] max-w-[780px] mx-auto px-[5%]">
+                    Perjalanan belajar yang membentuk cara berpikir, disiplin, dan skill yang dipakai sampai sekarang.
+                </p>
             </div>
 
             {/* Timeline */}
-            <div className="timeline relative max-w-[700px] w-full mx-auto pl-10 px-[5%]">
-                {timeline.map((item, index) => (
-                    <div
-                        key={index}
-                        className="relative mb-10"
-                        data-aos="fade-up" data-aos-duration="1000" data-aos-delay={item.delay}
-                    >
-                        {/* Dot */}
-                        <div className="absolute -left-[34px] top-[5px] w-4 h-4 bg-[var(--primary)] rounded-full shadow-[0_0_12px_var(--primary-glow)] border-[3px] border-[var(--bg-dark)]" />
+            <div className="edu-timeline relative max-w-[980px] w-full mx-auto px-[5%]">
+                {timeline.map((item, index) => {
+                    const sideClass = index % 2 === 0 ? "edu-item--left" : "edu-item--right";
+                    return (
+                        <article
+                            key={index}
+                            className={`edu-item ${sideClass}`}
+                            data-aos="fade-up"
+                            data-aos-duration="1000"
+                            data-aos-delay={item.delay}
+                        >
+                            {/* Middle node */}
+                            <div className="edu-node" aria-hidden="true">
+                                <span className="edu-node__ring" />
+                                <span className="edu-node__dot" />
+                                <svg className="edu-node__icon" viewBox="0 0 24 24" fill="none">
+                                    <path
+                                        d="M12 3 2.5 8.2 12 13.4l9.5-5.2L12 3Z"
+                                        stroke="currentColor"
+                                        strokeWidth="1.7"
+                                        strokeLinejoin="round"
+                                    />
+                                    <path
+                                        d="M5.8 10.1V15c0 .8.4 1.5 1.1 1.9 1.2.7 3.3 1.6 5.1 1.6s3.9-.9 5.1-1.6c.7-.4 1.1-1.1 1.1-1.9v-4.9"
+                                        stroke="currentColor"
+                                        strokeWidth="1.7"
+                                        strokeLinecap="round"
+                                    />
+                                </svg>
+                            </div>
 
-                        {/* Content */}
-                        <div className="bg-[var(--bg-card)] border border-[rgba(211,3,3,0.1)] rounded-xl p-[25px] transition-all duration-300 hover:border-[var(--primary)] hover:shadow-[0_5px_20px_rgba(211,3,3,0.1)]">
-                            <span className="inline-block bg-gradient-to-br from-[var(--primary)] to-[#ff2020] text-white py-1 px-3.5 rounded-full text-[0.8rem] font-semibold mb-2.5">
-                                {item.year}
-                            </span>
-                            <h3 className="text-[1.2rem] mb-[5px] font-semibold">{item.school}</h3>
-                            {item.major && (
-                                <p className="text-[var(--primary)] font-medium text-sm mb-[5px]">{item.major}</p>
-                            )}
-                            <p className="text-[var(--text-gray)] text-[0.85rem] leading-[1.6]">{item.desc}</p>
-                        </div>
-                    </div>
-                ))}
+                            {/* Card */}
+                            <div className="edu-card">
+                                <header className="edu-card__header">
+                                    <div className="edu-badges">
+                                        <span className="edu-badge edu-badge--year">{item.year}</span>
+                                        {item.major && <span className="edu-badge edu-badge--major">{item.major}</span>}
+                                    </div>
+                                    <h3 className="edu-title">{item.school}</h3>
+                                </header>
+
+                                <p className="edu-desc">{item.desc}</p>
+
+                                <div className="edu-card__shine" aria-hidden="true" />
+                            </div>
+                        </article>
+                    );
+                })}
             </div>
         </section>
     );

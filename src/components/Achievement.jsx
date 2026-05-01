@@ -44,7 +44,7 @@ export default function Achievement() {
                 {visibleAchievements.map((item) => (
                     <div
                         key={item.title + item.desc}
-                        className="bg-[var(--bg-card)] border border-[rgba(211,3,3,0.1)] rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2.5 hover:border-[var(--primary)] hover:shadow-[0_10px_30px_rgba(211,3,3,0.15)]"
+                        className="bg-[var(--bg-card)] border border-[rgba(37,99,235,0.1)] rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2.5 hover:border-[var(--primary)] hover:shadow-[0_10px_30px_rgba(37,99,235,0.15)]"
                         data-aos="flip-left" data-aos-duration="1000" data-aos-delay={item.delay}
                     >
                         <img
@@ -66,7 +66,7 @@ export default function Achievement() {
                 <div className="text-center mt-10">
                     <button
                         onClick={() => setShowAll(!showAll)}
-                        className="py-3 px-8 bg-gradient-to-br from-[var(--primary)] to-[#ff2020] text-white border-none text-sm font-semibold rounded-lg cursor-pointer transition-all duration-300 shadow-[0_4px_20px_var(--primary-glow)] hover:scale-105 hover:shadow-[0_6px_30px_var(--primary-glow)] inline-flex items-center gap-2"
+                        className="py-3 px-8 bg-gradient-to-br from-[var(--primary)] to-[#3b82f6] text-[var(--text-white)] border-none text-sm font-semibold rounded-lg cursor-pointer transition-all duration-300 shadow-[0_4px_20px_var(--primary-glow)] hover:scale-105 hover:shadow-[0_6px_30px_var(--primary-glow)] inline-flex items-center gap-2"
                     >
                         {showAll ? (
                             <>
@@ -88,13 +88,13 @@ export default function Achievement() {
                     onClick={() => setSelectedImg(null)}
                 >
                     <div
-                        className="relative max-w-[900px] w-full bg-[var(--bg-card)] rounded-2xl overflow-hidden border border-[rgba(211,3,3,0.2)] shadow-[0_0_60px_rgba(211,3,3,0.3)]"
+                        className="relative max-w-[900px] w-full bg-[var(--bg-card)] rounded-2xl overflow-hidden border border-[rgba(37,99,235,0.2)] shadow-[0_0_60px_rgba(37,99,235,0.3)]"
                         onClick={(e) => e.stopPropagation()}
                     >
                         {/* Close Button */}
                         <button
                             onClick={() => setSelectedImg(null)}
-                            className="absolute top-4 right-4 w-10 h-10 bg-black/60 rounded-full flex items-center justify-center text-white text-xl cursor-pointer transition-all duration-300 hover:bg-[var(--primary)] hover:scale-110 z-10 border-none"
+                            className="absolute top-4 right-4 w-10 h-10 bg-black/60 rounded-full flex items-center justify-center text-[var(--text-white)] text-xl cursor-pointer transition-all duration-300 hover:bg-[var(--primary)] hover:scale-110 z-10 border-none"
                         >
                             <i className="fa-solid fa-xmark" />
                         </button>
